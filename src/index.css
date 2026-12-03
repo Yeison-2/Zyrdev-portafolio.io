@@ -454,6 +454,12 @@
     filter: saturate(0.92) contrast(1.02);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .depth-fallback {
+      animation: photo-breathe 7s ease-in-out infinite alternate;
+    }
+  }
+
   .liquid-canvas {
     position: absolute;
     inset: 0;
@@ -467,6 +473,12 @@
       radial-gradient(circle at 30% 30%, var(--flame), transparent 55%),
       radial-gradient(circle at 70% 70%, var(--olive), transparent 60%),
       var(--paper-2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .liquid-fallback {
+      animation: liquid-drift 16s ease-in-out infinite alternate;
+    }
   }
 
   .scroll-cue {
@@ -508,6 +520,24 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes photo-breathe {
+  0% {
+    transform: scale(1.002);
+  }
+  100% {
+    transform: scale(1.012);
+  }
+}
+
+@keyframes liquid-drift {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(-1.5%, 1.5%, 0);
   }
 }
 

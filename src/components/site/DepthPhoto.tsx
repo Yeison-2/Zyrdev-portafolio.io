@@ -1,5 +1,4 @@
 import { createElement, useEffect, useState } from "react";
-import "img-auto-parallax/define";
 
 type DepthPhotoProps = {
   src?: string;
@@ -10,8 +9,8 @@ type DepthPhotoProps = {
 
 /**
  * La foto real con profundidad estimada en el dispositivo.
- * El componente se monta siempre; con reduced motion se apaga el idle,
- * pero se mantiene el nodo y el hover iniciado por el usuario.
+ * El nodo se monta siempre y la definición del WebComponent se carga fuera
+ * de la ruta crítica. Mientras WebGPU arranca, la foto respira con CSS.
  */
 export default function DepthPhoto({
   src = "/yeison.png",
@@ -31,6 +30,35 @@ export default function DepthPhoto({
     sync();
     query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    const load = () => {
+      if (!alive) return;
+      import("img-auto-parallax/define").catch(() => {
+        // La foto de respaldo y su animación CSS siguen visibles.
+      });
+    };
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof idleWindow.requestIdleCallback === "function") {
+      const id = idleWindow.requestIdleCallback(load, { timeout: 800 });
+      return () => {
+        alive = false;
+        idleWindow.cancelIdleCallback?.(id);
+      };
+    }
+
+    const timer = window.setTimeout(load, 350);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (
@@ -61,3 +89,4 @@ export default function DepthPhoto({
     </div>
   );
 }
+
