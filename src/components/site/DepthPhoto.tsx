@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, useEffect, useState } from "react";
 import "img-auto-parallax/define";
 
 type DepthPhotoProps = {
@@ -10,8 +10,8 @@ type DepthPhotoProps = {
 
 /**
  * La foto real con profundidad estimada en el dispositivo.
- * Si WebGPU/WebGL no está disponible, el WebComponent se queda como una imagen plana.
- * La imagen de respaldo garantiza que el hueco nunca quede vacío.
+ * El componente se monta siempre; con reduced motion se apaga el idle,
+ * pero se mantiene el nodo y el hover iniciado por el usuario.
  */
 export default function DepthPhoto({
   src = "/yeison.png",
@@ -19,14 +19,19 @@ export default function DepthPhoto({
   className = "",
   depth,
 }: DepthPhotoProps) {
-  const reduce =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [reduce, setReduce] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
-  const canSway =
-    !reduce &&
-    typeof window !== "undefined" &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduce(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   return (
     <div className={`depth-frame ${className}`}>
@@ -39,21 +44,20 @@ export default function DepthPhoto({
         loading="eager"
         decoding="async"
       />
-      {!reduce &&
-        createElement("img-auto-parallax", {
-          src,
-          alt: "",
-          "aria-hidden": "true",
-          width: "460",
-          height: "460",
-          model: "fastdepth",
-          strength: "0.04",
-          trigger: "hover gyro",
-          idle: canSway ? "sway" : "none",
-          "focus-blur": "0.1",
-          loading: "eager",
-          ...(depth ? { "src-depth": depth } : {}),
-        })}
+      {createElement("img-auto-parallax", {
+        src,
+        alt: "",
+        "aria-hidden": "true",
+        width: "460",
+        height: "460",
+        model: "fastdepth",
+        strength: "0.07",
+        trigger: "hover",
+        idle: reduce ? "none" : "sway",
+        "focus-blur": "0.05",
+        loading: "eager",
+        ...(depth ? { "src-depth": depth } : {}),
+      })}
     </div>
   );
 }

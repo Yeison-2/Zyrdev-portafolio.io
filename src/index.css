@@ -446,6 +446,10 @@
     object-position: center 28%;
   }
 
+  .depth-frame img-auto-parallax:not([data-state="ready"]) {
+    visibility: hidden;
+  }
+
   .depth-fallback {
     filter: saturate(0.92) contrast(1.02);
   }
