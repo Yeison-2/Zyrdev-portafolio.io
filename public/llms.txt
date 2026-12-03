@@ -1,0 +1,20 @@
+# Zyrdev — Yeison Stiven Romero Salinas
+
+> Desarrollador de software junior en Tunja, Boyacá, Colombia. Trabajo Android con Kotlin, backend Java/Spring Boot y servidores Linux. Disponible para práctica o primer empleo, remoto o presencial en Tunja.
+
+Sitio: https://zyrdev.netlify.app/
+GitHub: https://github.com/Yeison-2
+LinkedIn: https://www.linkedin.com/in/zyrdev
+Correo: yeisonstivenromero@gmail.com
+
+## Proyectos
+
+- SAFC: app Android para la operación de fincas cafeteras (Kotlin, Jetpack Compose, MVVM, Room).
+- SIEPS: servidor Linux institucional (Ubuntu Server, Nginx, PostgreSQL, UFW, fail2ban, respaldos e ISO autoinstall).
+- TutorJDC: app Android para registrar tutorías y asesorías, con API REST en PHP y MySQL.
+- Solicitudes: plataforma de soporte interno con Spring Boot, roles, auditoría y reportes CSV.
+
+## Formación
+
+- Ingeniería de Sistemas, Fundación Universitaria Juan de Castellanos, noveno semestre (último), grado por semillero de investigación en 2027-1.
+- Técnico en Agroindustria Alimentaria, SENA.

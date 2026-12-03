@@ -1,13 +1,5 @@
-# robots.txt para Zyrdev — Portafolio
-# https://zyrdev.netlify.app
-
+# Zyrdev - https://zyrdev.netlify.app
 User-agent: *
 Allow: /
 
 Sitemap: https://zyrdev.netlify.app/sitemap.xml
-
-Allow: /yeison.png
-Allow: /yeison.depth.png
-Allow: /mi_avatar.webp
-Allow: /og.png
-Allow: /favicon.ico

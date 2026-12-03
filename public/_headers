@@ -52,6 +52,22 @@
 /mi_avatar.webp
   Cache-Control: public, max-age=86400
 
+# Iconos de marca con nombre estable
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+/favicon-32.png
+  Cache-Control: public, max-age=86400
+
+/icon-192.png
+  Cache-Control: public, max-age=86400
+
+/icon-512.png
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+
 # Archivos estáticos importantes
 /sitemap.xml
   Cache-Control: public, max-age=3600

@@ -23,8 +23,8 @@ export default function About() {
             </p>
             <div className="about-copy mt-8 grid max-w-[62ch] gap-5 text-[1rem] leading-relaxed text-muted-foreground">
               <p>
-                Soy Yeison Romero, <strong className="text-ink">Zyrdev</strong>. Soy de
-                Zetaquira y estudio Ingeniería de Sistemas en Tunja. Antes de escribir la
+                Soy Yeison Stiven Romero Salinas, <strong className="text-ink">Zyrdev</strong>.
+                Soy de Zetaquira y estudio Ingeniería de Sistemas en Tunja. Antes de escribir la
                 primera línea de código, hablo con quien va a usar el sistema: para SAFC
                 trabajé con caficultores de Zetaquira y de ahí salió una app para registrar
                 la recolección, administrar empleados y calcular pagos. Después vienen el

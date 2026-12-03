@@ -1,263 +1,206 @@
-# 🚀 ESTRATEGIA AVANZADA PARA MEJORAR RANKING DE POSICIÓN 161
+# Estrategia SEO — Zyrdev
 
-## 📊 ANÁLISIS DE TU SITUACIÓN ACTUAL
+Actualizado: 2026-12-03
+Sitio: https://zyrdev.netlify.app/
+Marca: **Zyrdev**
+Nombre completo: **Yeison Stiven Romero Salinas**
 
-**Posición 161 es NORMAL para un sitio que:**
-- Tiene solo 46 horas desde última actualización  
-- Tiene 1 clic y 1 impresión
-- Es relativamente nuevo en Google
+## Diagnóstico
 
-## ⚡ SOLUCIONES INMEDIATAS (Esta Semana)
+Buscar “Zyrdev” o el nombre completo no muestra el sitio por tres razones:
 
-### 1. **SOLICITAR INDEXACIÓN MANUAL** (MÁS IMPORTANTE)
-En Google Search Console:
-```
-1. Ve a: Inspección de URL
-2. Pega: https://zyrdev.netlify.app/
-3. Clic en "Solicitar indexación"
-4. Repite para cada sección:
-   - https://zyrdev.netlify.app/#projects
-   - https://zyrdev.netlify.app/#experience
-   - https://zyrdev.netlify.app/#about
-   - https://zyrdev.netlify.app/#contact
-```
+1. **El dominio público sigue en la versión 1.** El rediseño nuevo está en local, pero `zyrdev.netlify.app` todavía sirve el build viejo, con otro título, otro sitemap y otro `robots.txt`.
+2. **El HTML raíz se estaba cacheando como inmutable durante un año.** El navegador y los rastreadores podían quedarse con la versión vieja. Ya se corrigió en `public/_headers`, pero hay que desplegar.
+3. **No hay autoridad ni señales externas suficientes.** “Yeison Romero” es un nombre común; “Zyrdev” es único, pero necesita indexación, perfiles que apunten al sitio y tiempo.
 
-### 2. **GENERAR BACKLINKS DE CALIDAD**
-Los backlinks son EL FACTOR MÁS IMPORTANTE. Haz esto HOY:
+Google no puede posicionar una página que no ha rastreado. El primer paso no es contenido: es **publicar la versión nueva y pedir indexación**.
 
-#### A) LinkedIn (Alto impacto)
-```
-1. Edita tu perfil de LinkedIn
-2. En la sección "Sitio web", agrega: https://zyrdev.netlify.app/
-3. Crea una publicación:
-   "🚀 ¡Acabo de lanzar mi portafolio profesional!
-   
-   Como Android Developer especializado en Kotlin y Jetpack Compose,
-   he creado mi portafolio para mostrar mis proyectos y experiencia.
-   
-   Revísalo aquí: https://zyrdev.netlify.app/
-   
-   #AndroidDeveloper #Kotlin #JetpackCompose #Portfolio #Colombia"
-```
+## Lo que ya está implementado en el repo
 
-#### B) GitHub (Crítico para desarrolladores)
-```
-1. En tu perfil de GitHub (https://github.com/Yeison-2)
-2. Edita el README del perfil
-3. Agrega un banner con link:
-   
-   ### 👋 Hola, soy Zyrdev (Yeison Romero)
-   **Android Developer** | Kotlin | Jetpack Compose | MVVM
-   
-   🌐 Portafolio: [zyrdev.netlify.app](https://zyrdev.netlify.app/)
-   📱 Especializado en desarrollo Android nativo
-   
-4. En CADA repositorio importante, agrega en el README:
-   "🔗 Ver más proyectos en mi [portafolio](https://zyrdev.netlify.app/)"
+- Título y descripción con **Zyrdev + Yeison Stiven Romero Salinas**.
+- `canonical` autorreferente a `https://zyrdev.netlify.app/`.
+- `robots.txt` limpio, sin `Crawl-delay`, con el sitemap.
+- `sitemap.xml` con una sola URL real; se quitaron los anchors falsos (`#projects`, `#experience`, etc.).
+- Datos estructurados `Person`, `WebSite` y `ProfilePage` con:
+  - nombre completo y alias Zyrdev;
+  - cargo, ubicación, estudios, habilidades;
+  - `sameAs` a LinkedIn y GitHub;
+  - `mainEntity` conectado a la página.
+- `rel="me"` en los enlaces de LinkedIn y GitHub.
+- Open Graph y Twitter Card con nombre completo y `og.png` 1200×630.
+- Iconos de marca `Z` en favicon, Apple Touch y manifest.
+- `noscript` con nombre, perfil y proyectos para rastreadores sin JavaScript.
+- `netlify.toml` con build `npm run build` y publish `dist`.
+- Cabeceras: HTML raíz sin caché inmutable; assets con hash con caché larga; imágenes estables con caché de un día.
+
+## Paso 1 — Desplegar y verificar la versión pública
+
+Sin este paso, ningún cambio de SEO se ve.
+
+```bash
+npm run build
+# Publicar dist en Netlify con el proyecto conectado al repo
 ```
 
-#### C) Dev.to (Muy bueno para SEO)
-```
-1. Crea cuenta en https://dev.to/
-2. Escribe un artículo:
-   "Mi experiencia desarrollando apps Android con Jetpack Compose"
-3. En tu bio, agrega link a portafolio
-4. Al final del artículo:
-   "Visita mi portafolio: https://zyrdev.netlify.app/"
+Después del deploy, comprobar:
+
+```bash
+curl -I https://zyrdev.netlify.app/
+curl https://zyrdev.netlify.app/robots.txt
+curl https://zyrdev.netlify.app/sitemap.xml
 ```
 
-#### D) Reddit (Tráfico inmediato)
-```
-Subreddits donde publicar (con moderación):
-- r/androiddev
-- r/Kotlin  
-- r/forhire
-- r/Colombia
+Debe aparecer:
 
-Ejemplo de post:
-"[Portfolio] Android Developer - Kotlin & Jetpack Compose"
-```
+- `cache-control: public, max-age=0, must-revalidate` en la raíz.
+- El `robots.txt` nuevo, con una sola regla y el sitemap.
+- El sitemap con `lastmod` 2026-12-03 y sin anchors.
+- El título con “Yeison Stiven Romero Salinas”.
 
-### 3. **OPTIMIZAR BÚSQUEDAS LONG-TAIL**
-En lugar de competir por "Zyrdev" (nueva keyword), apunta a:
+Si el navegador conserva la versión vieja, usar Ctrl + Shift + R. Los visitantes que ya entraron antes pueden tener el HTML viejo cacheado; un dominio propio evita ese problema de raíz.
 
-✅ "desarrollador android bogota"
-✅ "android developer colombia kotlin"
-✅ "freelancer android jetpack compose"
-✅ "programador kotlin bogota"
-✅ "yeison romero android developer"
+## Paso 2 — Google Search Console
 
-### 4. **CONTENIDO EN REDES SOCIALES**
-Comparte tu portafolio en:
-- Twitter/X con hashtags: #AndroidDev #Kotlin #100DaysOfCode
-- Facebook grupos de desarrolladores Colombia
-- WhatsApp grupos de programación
-- Telegram canales de Android
+La verificación por meta etiqueta ya está en el HTML:
+`google-site-verification=aab7335c3672827c`.
 
----
+1. Entrar a [Google Search Console](https://search.google.com/search-console/).
+2. Confirmar la propiedad `zyrdev.netlify.app`.
+3. En **Sitemaps**, enviar `https://zyrdev.netlify.app/sitemap.xml`.
+4. En **Inspección de URL**, pegar `https://zyrdev.netlify.app/` y pulsar **Solicitar indexación**.
+5. Revisar **Cobertura** y **Mejoras** cada semana.
+6. Revisar **Rendimiento** con las consultas:
+   - `Zyrdev`
+   - `Yeison Stiven Romero Salinas`
+   - `Yeison Romero desarrollador`
+   - `desarrollador de software Tunja`
+   - `Android Kotlin Tunja`
 
-## 📈 ESTRATEGIA A MEDIANO PLAZO (2-4 Semanas)
+No hace falta enviar los anchors por separado: Google indexa la página, no cada `#sección` como URL independiente.
 
-### 1. **Crear Contenido de Blog**
-Escribe artículos en tu sitio o Medium:
-- "Cómo implementé MVVM en mi app de café"
-- "Tips para empezar con Jetpack Compose"
-- "Mi experiencia como Android Developer en Colombia"
+## Paso 3 — Bing y buscadores alternativos
 
-### 2. **Participar en Comunidades**
-- Stack Overflow: Responde preguntas de Android/Kotlin (perfil con link)
-- Android Developers Community
-- Kotlin Slack
-- Discord de programación
+La verificación ya está en el HTML:
+`msvalidate.01=0480538711F8BEEB243298AFD83CB5CB`.
 
-### 3. **Registrar en Directorios**
-- Google My Business (si ofreces servicios locales)
-- Páginas Amarillas Colombia
-- Computrabajo / LinkedIn Jobs
+1. Entrar a [Bing Webmaster Tools](https://www.bing.com/webmasters/).
+2. Confirmar la propiedad.
+3. Enviar el sitemap.
+4. Importar datos desde Google Search Console si está disponible.
+5. Opcional: usar **IndexNow** después de cada deploy para avisar a Bing y Yandex.
 
----
+Bing también alimenta DuckDuckGo y Yahoo en algunos mercados.
 
-## 🎯 ACCIONES CRÍTICAS (HACER HOY)
+## Paso 4 — Perfiles que apunten al sitio
 
-### ✅ Lista de Verificación:
+La marca se construye repitiendo el mismo nombre, la misma URL y el mismo alias. No crear perfiles vacíos solo por el enlace.
 
-- [ ] Solicitar indexación manual en Search Console
-- [ ] Actualizar perfil de LinkedIn con link
-- [ ] Crear README profesional en GitHub con link
-- [ ] Publicar en LinkedIn sobre el portafolio
-- [ ] Crear artículo en Dev.to
-- [ ] Compartir en 3 redes sociales
-- [ ] Agregar link en perfil de GitHub repos
-- [ ] Enviar sitemap en Bing Webmaster
+### LinkedIn
 
----
+- URL personalizada: `linkedin.com/in/zyrdev` (ya existe).
+- Nombre: **Yeison Stiven Romero Salinas**.
+- Titular:
+  `Desarrollador de software | Android · Spring Boot · Linux | Zyrdev`
+- Sitio web en la sección de contacto: `https://zyrdev.netlify.app/`.
+- Extracto: una versión corta del perfil, con la URL y los proyectos.
+- Destacar el portafolio en **Destacados**.
+- Publicar una vez el lanzamiento y volver a enlazarlo cuando haya un proyecto nuevo.
 
-## 📊 MÉTRICAS ESPERADAS
+### GitHub
 
-### Semana 1:
-- Posición 161 → 80-100
-- Clics: 1 → 10-20
-- Impresiones: 1 → 100-200
+- Perfil: `github.com/Yeison-2`.
+- Campo **Website**: `https://zyrdev.netlify.app/`.
+- README de perfil con:
+  - nombre completo y alias Zyrdev;
+  - enlace al portafolio;
+  - proyectos SAFC, SIEPS, TutorJDC y Solicitudes;
+  - stack.
+- En el README de cada repositorio, un enlace al portafolio y una descripción corta del proyecto.
+- Fijar los cuatro proyectos en el perfil.
 
-### Mes 1:
-- Posición 80 → 30-50
-- Clics: 20 → 50-100
-- Impresiones: 200 → 1000+
+### Otros perfiles
 
-### Mes 3:
-- Posición 30 → Top 10
-- Clics: 100 → 200+
-- Impresiones: 1000 → 5000+
+Solo si están activos y son reales:
 
----
+- Dev.to, Medium o Hashnode: un artículo técnico con enlace canónico al portafolio.
+- Stack Overflow: perfil con el sitio web.
+- Behance o Dribbble: si hay capturas de la app.
+- X, Instagram, YouTube: mismo nombre, misma URL y una bio coherente.
+- Universidad, semillero TECSI o SIEPS: pedir un enlace al portafolio si el proyecto se puede mencionar públicamente.
 
-## 🔥 TÁCTICAS AVANZADAS
+Cada perfil debe usar exactamente el mismo nombre y la misma URL. Los enlaces de los perfiles son los primeros backlinks reales.
 
-### 1. **Schema Markup Adicional** (Ya implementado ✅)
-Tu sitio ya tiene JSON-LD perfecto.
+## Paso 5 — Contenido y backlinks
 
-### 2. **Crear Google My Business**
-Si ofreces servicios locales:
-```
-Nombre: Zyrdev - Yeison Romero
-Categoría: Desarrollador de software
-Ubicación: Bogotá D.C.
-Sitio web: https://zyrdev.netlify.app/
-```
+Para la búsqueda por marca, una página bien indexada puede ser suficiente. Para competir por “desarrollador Android Tunja” o “Spring Boot Tunja”, hacen falta páginas y autoridad.
 
-### 3. **Conseguir Menciones**
-- Ofrecer ayuda gratis en foros (con link en firma)
-- Comentar en blogs de Android (comentarios con valor)
-- Participar en entrevistas de podcasts tech
+Prioridad:
 
-### 4. **Guest Posting**
-Contactar blogs tech Colombia:
-- "¿Puedo escribir un artículo sobre Android Development?"
-- Link al portafolio en bio del autor
+1. **Un caso de estudio por proyecto** (SAFC, SIEPS, TutorJDC, Solicitudes). Puede ser una sección expandible ahora y una URL propia después.
+2. **Un artículo técnico** en Dev.to o Medium: por ejemplo, “Cómo modelé la recolección y los pagos de una finca cafetera en Android”.
+3. **Enlaces desde GitHub y LinkedIn** a esos artículos y al portafolio.
+4. **Participación real** en comunidades: responder preguntas de Kotlin, Spring Boot o Linux; no comentarios spam.
+5. **Enlaces locales**: universidad, semillero, eventos o meetups de Tunja/Boyacá.
 
----
+No comprar backlinks, no usar directorios basura y no repetir palabras clave en párrafos sin sentido. Google lo detecta y no ayuda.
 
-## ⚠️ ERRORES QUE EVITAR
+## Paso 5b — SEO local y buscadores con IA
 
-❌ Comprar backlinks (Google te penalizará)
-❌ Spam en foros/redes (te bannearán)
-❌ Keyword stuffing (sobreoptimización)
-❌ Contenido duplicado
-❌ Ignorar móvil (60% de búsquedas son móviles)
+- **Google Business Profile**: solo si se ofrecen servicios freelance de forma local. Usar “Tunja, Boyacá” como área de servicio; no inventar una dirección ni un teléfono. Si no hay negocio local, no crear el perfil.
+- **Bing Places**: mismo criterio.
+- **NAP consistente**: Tunja, Boyacá, Colombia, en el sitio y en los perfiles. No cambiar la ciudad según la plataforma.
+- **`public/llms.txt`**: ya existe con el perfil, proyectos y enlaces. No es un factor de ranking de Google, pero ayuda a asistentes y crawlers de IA a citar la información correcta.
+- **Bio corta reutilizable**:
+  “Yeison Stiven Romero Salinas (Zyrdev) es desarrollador de software junior en Tunja, Colombia. Trabaja Android con Kotlin, backend Java/Spring Boot y servidores Linux. Portafolio: https://zyrdev.netlify.app/”
 
----
+## Paso 6 — Dominio propio (recomendado)
 
-## 🎓 RECURSOS ÚTILES
+`zyrdev.netlify.app` sirve para empezar, pero un dominio propio mejora la marca y evita el caché viejo del subdominio.
 
-### Herramientas de Análisis:
-- **Ahrefs Backlink Checker**: https://ahrefs.com/backlink-checker
-- **Ubersuggest**: https://neilpatel.com/ubersuggest/
-- **AnswerThePublic**: https://answerthepublic.com/
+Opciones: `zyrdev.com`, `zyrdev.dev` o `zyrdev.co`.
 
-### Dónde Publicar:
-- Dev.to: https://dev.to/
-- Medium: https://medium.com/
-- Hashnode: https://hashnode.com/
-- LinkedIn Articles
-- GitHub Discussions
+Si se compra:
 
----
+1. Apuntarlo a Netlify.
+2. Actualizar `canonical`, `og:url`, sitemap y JSON-LD.
+3. Redirigir `zyrdev.netlify.app` al dominio nuevo con 301.
+4. Actualizar LinkedIn, GitHub y todos los perfiles.
+5. Volver a enviar el sitemap en Search Console y Bing.
 
-## 📱 TEMPLATE PARA COMPARTIR EN REDES
+## Cronograma realista
 
-### Twitter/X:
-```
-🚀 ¡Mi nuevo portafolio está en vivo!
+| Plazo | Qué esperar |
+|---|---|
+| 0–3 días | Deploy, sitemap enviado, indexación solicitada. |
+| 3–14 días | Google rastrea y empieza a mostrar la página para “Zyrdev” o el nombre completo. |
+| 2–6 semanas | La marca empieza a estabilizarse; los perfiles y backlinks empiezan a contar. |
+| 2–3 meses | Mejor posición para búsquedas locales y de stack, si hay contenido y enlaces. |
 
-Como Android Developer especializado en #Kotlin y #JetpackCompose, 
-he creado un espacio para mostrar mis proyectos y experiencia.
+No se puede garantizar el primer puesto. Lo que sí se puede garantizar es que la página sea rastreable, esté bien descrita y tenga señales coherentes.
 
-👉 https://zyrdev.netlify.app/
+## Verificación técnica
 
-¿Qué te parece? ¡Tu feedback es bienvenido!
+En el navegador, sobre el dominio publicado:
 
-#AndroidDev #Portfolio #Colombia #MVVM
+```js
+document.title
+document.querySelector('link[rel="canonical"]')?.href
+document.querySelector('script[type="application/ld+json"]')?.textContent.includes('Yeison Stiven Romero Salinas')
 ```
 
-### LinkedIn:
-```
-🎉 ¡Emocionado de compartir mi portafolio profesional!
+En Search Console:
 
-Después de varios proyectos desarrollando aplicaciones Android 
-con Kotlin y Jetpack Compose, he creado un espacio para mostrar 
-mi trabajo y experiencia.
+- Página indexada.
+- Sitemap leído sin errores.
+- Sin acciones manuales.
+- Core Web Vitals en verde.
 
-Características destacadas:
-✅ Sistema de gestión de café para zonas rurales
-✅ Apps con integración API REST
-✅ Arquitectura MVVM y Clean Code
-✅ Material Design 3
+## Lo que no hay que hacer
 
-Puedes ver todos mis proyectos aquí: https://zyrdev.netlify.app/
-
-¿Buscas un desarrollador Android? ¡Hablemos! 💬
-
-#AndroidDeveloper #Kotlin #JetpackCompose #Portfolio #Colombia #Freelancer
-```
-
----
-
-## 🏆 OBJETIVO FINAL
-
-**En 3 meses:**
-- Top 10 para "Zyrdev"
-- Top 20 para "yeison romero android"
-- Top 30 para "android developer bogota"
-- 200+ visitas orgánicas/mes
-- 5+ backlinks de calidad
-- Autoridad de dominio >10
-
-**La clave es:**  
-1. ✅ Backlinks de calidad (GitHub, LinkedIn, Dev.to)
-2. ✅ Contenido regular (artículos, posts)
-3. ✅ Participación activa en comunidades
-4. ✅ Paciencia (SEO toma 2-3 meses)
-
----
-
-**¡EMPIEZA HOY MISMO CON LAS ACCIONES DE LA LISTA DE VERIFICACIÓN!** 🚀
+- No comprar enlaces ni seguidores.
+- No crear perfiles falsos.
+- No poner el nombre completo en textos ocultos o repetido sin contexto.
+- No usar `noindex` en la página principal.
+- No dejar el `robots.txt` bloqueando assets o el sitemap.
+- No enviar el mismo contenido duplicado en varios dominios.
+- No esperar resultados el mismo día del deploy.

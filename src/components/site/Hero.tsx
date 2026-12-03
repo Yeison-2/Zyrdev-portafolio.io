@@ -30,7 +30,7 @@ export default function Hero() {
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-12 md:min-h-[calc(100svh-5rem)] md:grid-cols-12 md:gap-8 md:px-10 md:py-12">
         <div className="md:col-span-7">
           <div className="hero-meta flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-ink/25 pb-4">
-            <span className="mono-label text-flame-ink">Portafolio 2026</span>
+            <span className="mono-label text-flame-ink">Yeison Stiven Romero Salinas</span>
             <span className="mono-label text-muted-foreground">Tunja, Boyacá</span>
             <span className="mono-label text-muted-foreground">Noveno semestre</span>
           </div>

@@ -1,5 +1,5 @@
 {
-  "name": "Zyrdev — Yeison Romero",
+  "name": "Zyrdev — Yeison Stiven Romero Salinas",
   "short_name": "Zyrdev",
   "description": "Portafolio de Yeison Stiven Romero Salinas: Android Kotlin, backend Java/Spring Boot y Linux.",
   "start_url": "/",
@@ -8,10 +8,16 @@
   "theme_color": "#FF4D00",
   "icons": [
     {
-      "src": "/yeison.png",
-      "sizes": "460x460",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

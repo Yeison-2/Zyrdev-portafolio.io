@@ -100,7 +100,7 @@ export default function Contact() {
                 <a
                   href={site.github}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="group flex min-h-11 items-center justify-between gap-4 border-b border-paper/20 py-2 text-[0.95rem] transition-colors hover:text-flame"
                 >
                   <span className="flex items-center gap-2">
@@ -116,7 +116,7 @@ export default function Contact() {
                 <a
                   href={site.linkedin}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="group flex min-h-11 items-center justify-between gap-4 border-b border-paper/20 py-2 text-[0.95rem] transition-colors hover:text-flame"
                 >
                   <span className="flex items-center gap-2">

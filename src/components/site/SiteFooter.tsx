@@ -82,7 +82,7 @@ export default function SiteFooter() {
               <a
                 href={site.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="link-underline w-fit text-[0.9rem] text-muted-foreground hover:text-ink"
               >
                 GitHub
@@ -90,7 +90,7 @@ export default function SiteFooter() {
               <a
                 href={site.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="link-underline w-fit text-[0.9rem] text-muted-foreground hover:text-ink"
               >
                 LinkedIn
