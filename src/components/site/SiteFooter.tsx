@@ -1,8 +1,31 @@
+import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { site } from "@/data/content";
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
+  const [motionOn, setMotionOn] = useState(true);
+
+  useEffect(() => {
+    const sync = () => {
+      setMotionOn(document.documentElement.dataset.motion !== "off");
+    };
+    sync();
+    window.addEventListener("motionchange", sync);
+    return () => window.removeEventListener("motionchange", sync);
+  }, []);
+
+  const toggleMotion = () => {
+    const next = !motionOn;
+    setMotionOn(next);
+    document.documentElement.dataset.motion = next ? "on" : "off";
+    try {
+      window.localStorage.setItem("zyrdev-motion", next ? "on" : "off");
+    } catch {
+      // Sin almacenamiento, el control sigue funcionando en esta sesión.
+    }
+    window.dispatchEvent(new Event("motionchange"));
+  };
 
   return (
     <footer className="bg-paper py-10" role="contentinfo">
@@ -18,6 +41,13 @@ export default function SiteFooter() {
             <p className="mt-3 max-w-[34ch] text-[0.9rem] leading-relaxed text-muted-foreground">
               {site.location}. Disponible para trabajo remoto o presencial en Tunja.
             </p>
+            <button
+              type="button"
+              onClick={toggleMotion}
+              className="mt-4 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted-foreground underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+            >
+              {motionOn ? "Pausar movimiento" : "Reanudar movimiento"}
+            </button>
           </div>
 
           <div className="md:col-span-3">

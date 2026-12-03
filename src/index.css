@@ -116,41 +116,6 @@
   p {
     text-wrap: pretty;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    .marquee-track,
-    .scroll-cue {
-      animation: none !important;
-    }
-
-    .marquee-pause {
-      display: none;
-    }
-
-    .project-arrow svg,
-    .project-row::before {
-      transition: none;
-    }
-
-    .project-row:hover .project-title,
-    .project-row:hover .project-index {
-      transform: none;
-    }
-
-    .cta-wipe::before {
-      transition: none;
-    }
-
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-      animation: none !important;
-    }
-  }
 }
 
 @layer utilities {
@@ -454,7 +419,7 @@
     filter: saturate(0.92) contrast(1.02);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  @media all {
     .depth-fallback {
       animation: photo-breathe 7s ease-in-out infinite alternate;
     }
@@ -475,7 +440,7 @@
       var(--paper-2);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  @media all {
     .liquid-fallback {
       animation: liquid-drift 16s ease-in-out infinite alternate;
     }
@@ -605,7 +570,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .hero-meta {
     animation: hero-fade-in 0.55s var(--ease-out) 0.05s both;
   }
@@ -929,4 +894,21 @@
   to {
     transform: none;
   }
+}
+
+html[data-motion="off"] {
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-motion="off"]::view-transition-group(*),
+html[data-motion="off"]::view-transition-old(*),
+html[data-motion="off"]::view-transition-new(*) {
+  animation: none !important;
 }

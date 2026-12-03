@@ -140,7 +140,7 @@ export default function LiquidField({ className = "" }: { className?: string }) 
     let frame = 0;
     let running = true;
     let visible = true;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let motionOn = document.documentElement.dataset.motion !== "off";
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -160,14 +160,16 @@ export default function LiquidField({ className = "" }: { className?: string }) 
       resize();
       if (uTime) gl.uniform1f(uTime, time / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      if (!reduceMotion.matches && visible && !document.hidden) {
+      if (motionOn && visible && !document.hidden) {
         frame = window.requestAnimationFrame(draw);
       }
     };
 
     const start = () => {
       window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(draw);
+      if (motionOn) {
+        frame = window.requestAnimationFrame(draw);
+      }
     };
 
     const observer = new IntersectionObserver(
@@ -184,24 +186,25 @@ export default function LiquidField({ className = "" }: { className?: string }) 
     };
 
     const onMotionChange = () => {
+      motionOn = document.documentElement.dataset.motion !== "off";
       window.cancelAnimationFrame(frame);
-      if (reduceMotion.matches) {
-        draw(0);
-      } else {
+      if (motionOn) {
         start();
+      } else {
+        draw(0);
       }
     };
 
     resize();
-    if (reduceMotion.matches) {
-      draw(0);
-    } else {
+    if (motionOn) {
       start();
+    } else {
+      draw(0);
     }
 
     window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", onVisibility);
-    reduceMotion.addEventListener("change", onMotionChange);
+    window.addEventListener("motionchange", onMotionChange);
 
     return () => {
       running = false;
@@ -209,7 +212,7 @@ export default function LiquidField({ className = "" }: { className?: string }) 
       observer.disconnect();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
-      reduceMotion.removeEventListener("change", onMotionChange);
+      window.removeEventListener("motionchange", onMotionChange);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
       gl.deleteShader(vertex);

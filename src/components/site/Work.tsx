@@ -168,7 +168,7 @@ export default function Work() {
   const toggle = (id: string) => {
     const next = openId === id ? null : id;
     const doc = document as ViewTransitionDocument;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionOff = document.documentElement.dataset.motion === "off";
 
     const focusTarget = () => {
       const target = next
@@ -177,7 +177,7 @@ export default function Work() {
       target?.focus({ preventScroll: true });
     };
 
-    if (!reduce && typeof doc.startViewTransition === "function") {
+    if (!motionOff && typeof doc.startViewTransition === "function") {
       const transition = doc.startViewTransition(() => {
         flushSync(() => setOpenId(next));
       });

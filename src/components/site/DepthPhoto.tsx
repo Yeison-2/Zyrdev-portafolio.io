@@ -9,8 +9,8 @@ type DepthPhotoProps = {
 
 /**
  * La foto real con profundidad estimada en el dispositivo.
- * El nodo se monta siempre y la definición del WebComponent se carga fuera
- * de la ruta crítica. Mientras WebGPU arranca, la foto respira con CSS.
+ * El movimiento se controla con data-motion en <html>, no con la preferencia
+ * del sistema: así el hero no queda apagado por una configuración del navegador.
  */
 export default function DepthPhoto({
   src = "/yeison.png",
@@ -18,18 +18,15 @@ export default function DepthPhoto({
   className = "",
   depth,
 }: DepthPhotoProps) {
-  const [reduce, setReduce] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [motionOn, setMotionOn] = useState(true);
 
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduce(query.matches);
+    const sync = () => {
+      setMotionOn(document.documentElement.dataset.motion !== "off");
+    };
     sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
+    window.addEventListener("motionchange", sync);
+    return () => window.removeEventListener("motionchange", sync);
   }, []);
 
   useEffect(() => {
@@ -80,8 +77,8 @@ export default function DepthPhoto({
         height: "460",
         model: "fastdepth",
         strength: "0.07",
-        trigger: "hover",
-        idle: reduce ? "none" : "sway",
+        trigger: motionOn ? "hover" : "none",
+        idle: motionOn ? "sway" : "none",
         "focus-blur": "0.05",
         loading: "eager",
         ...(depth ? { "src-depth": depth } : {}),
@@ -89,4 +86,3 @@ export default function DepthPhoto({
     </div>
   );
 }
-

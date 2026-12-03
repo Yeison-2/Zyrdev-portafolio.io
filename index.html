@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        document.documentElement.dataset.motion =
+          localStorage.getItem("zyrdev-motion") === "off" ? "off" : "on";
+      } catch (e) {
+        document.documentElement.dataset.motion = "on";
+      }
+    </script>
 
     <!-- Google tag (gtag.js) - Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BEZ9FDDKV9"></script>

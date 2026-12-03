@@ -48,7 +48,7 @@ Escala: hero `clamp(4.2rem, 12vw, 10.5rem)`, secciones `clamp(2.6rem, 6vw, 5.5re
 
 - **Entrada del hero:** impresión tipográfica en una sola secuencia: las líneas suben tras una máscara y el bloque naranja se imprime detrás de “Romero”. La foto conserva el encuadre de la versión 1 y su movimiento vive en el efecto de profundidad, no en un zoom de entrada.
 - **Liquid field:** canvas WebGL con ruido de dominio en naranja/oliva detrás de la foto; se pausa fuera de pantalla y con `prefers-reduced-motion`.
-- **Profundidad de la foto:** `<img-auto-parallax>` se monta siempre, con `trigger="hover"`, `idle="sway"`, `strength="0.07"` y `src-depth` precompilado. `prefers-reduced-motion` se lee con listener y solo apaga el `idle`, no desmonta el componente; el hover iniciado por el usuario sigue disponible. Fallback a `<img>` si no hay WebGPU.
+- **Profundidad de la foto:** `<img-auto-parallax>` se monta siempre, con `trigger="hover"`, `idle="sway"`, `strength="0.07"` y `src-depth` precompilado. La animación se controla con `data-motion` en `<html>` y un botón de pausa global; no se apaga por la preferencia del sistema. Fallback a `<img>` si no hay WebGPU.
 - **Revelado editorial:** títulos, notas, filas de proyectos y columnas usan `animation-timeline: view()` para aparecer pieza por pieza al entrar en pantalla; nunca se oculta una sección completa.
 - **Hover de proyecto:** el fondo de la fila se vuelve naranja, el halo sigue el puntero con variables CSS, el índice y el título se desplazan y la flecha se rellena.
 - **Expansión de proyecto:** `document.startViewTransition` con `flushSync`; solo el panel se anima con clip-path. La transición raíz se desactiva para evitar texto fantasma.
@@ -69,5 +69,5 @@ Escala: hero `clamp(4.2rem, 12vw, 10.5rem)`, secciones `clamp(2.6rem, 6vw, 5.5re
 
 - Contraste mínimo AA; naranja solo con tinta o en bloques grandes.
 - Skip link, landmarks, headings en orden, `aria-expanded`/`aria-controls` en proyectos y menú.
-- `prefers-reduced-motion`: sin entrada del hero, sin revelados de scroll, sin idle de la foto, sin ticker ni view transitions; el contenido queda visible y la foto conserva el hover iniciado por el usuario.
+- **Control de movimiento:** el movimiento está encendido por defecto; el botón “Pausar movimiento” del footer apaga todas las animaciones (`data-motion="off"`) y las reanuda. La preferencia `prefers-reduced-motion` no apaga la identidad por sí sola; el control visible es la vía de pausa.
 - Todos los enlaces y botones con nombre accesible y foco visible.

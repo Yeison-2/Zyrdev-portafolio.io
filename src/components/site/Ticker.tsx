@@ -15,19 +15,6 @@ export default function Ticker() {
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
   const marqueeRef = useRef<HTMLDivElement>(null);
-  const [reduce, setReduce] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduce(query.matches);
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
 
   useEffect(() => {
     const node = marqueeRef.current;
@@ -65,9 +52,7 @@ export default function Ticker() {
       <button
         type="button"
         onClick={() => setPaused((prev) => !prev)}
-        className={`marquee-pause absolute right-2 top-1/2 z-10 min-h-9 -translate-y-1/2 items-center border border-ink bg-paper px-2 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper ${
-          reduce ? "hidden" : "flex"
-        }`}
+        className="marquee-pause absolute right-2 top-1/2 z-10 flex min-h-9 -translate-y-1/2 items-center border border-ink bg-paper px-2 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper"
         aria-label={paused ? "Reanudar cinta de tecnologías" : "Pausar cinta de tecnologías"}
       >
         {paused ? "Reanudar" : "Pausar"}
