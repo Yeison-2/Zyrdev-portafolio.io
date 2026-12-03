@@ -5,7 +5,6 @@
 Sitio: https://zyrdev.netlify.app/
 GitHub: https://github.com/Yeison-2
 LinkedIn: https://www.linkedin.com/in/zyrdev
-Correo: yeisonstivenromero@gmail.com
 
 ## Proyectos
 

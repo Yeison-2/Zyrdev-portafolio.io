@@ -11,5 +11,5 @@
 /sobre-mi          /#about          301
 /acerca-de         /#about          301
 
-# El resto lo resuelve React: el catch-all va al final para no tapar los 301
-/*    /index.html   200
+# Aviso de privacidad
+/privacidad        /privacidad.html  200

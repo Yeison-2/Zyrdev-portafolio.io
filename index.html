@@ -3,23 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      try {
-        document.documentElement.dataset.motion =
-          localStorage.getItem("zyrdev-motion") === "off" ? "off" : "on";
-      } catch (e) {
-        document.documentElement.dataset.motion = "on";
-      }
-    </script>
-
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BEZ9FDDKV9"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BEZ9FDDKV9');
-    </script>
+    <script src="/motion-init.js"></script>
 
     <!-- Verificaciones -->
     <meta name="google-site-verification" content="aab7335c3672827c" />
@@ -41,8 +25,6 @@
     <meta name="content-language" content="es-CO" />
     <meta name="geo.region" content="CO-BOY" />
     <meta name="geo.placename" content="Tunja, Boyacá" />
-    <meta name="geo.position" content="5.5353;-73.3678" />
-    <meta name="ICBM" content="5.5353, -73.3678" />
     <meta name="theme-color" content="#FF4D00" />
     <meta name="msapplication-TileColor" content="#FF4D00" />
 
@@ -97,7 +79,6 @@
             "width": 460,
             "height": 460
           },
-          "email": "yeisonstivenromero@gmail.com",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Tunja",
@@ -169,12 +150,34 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Fuentes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fuentes locales: sin peticiones a terceros -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/archivo-black-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/public-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-mono-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif-400-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="preload" as="image" href="/yeison.png" fetchpriority="high" />
     <link rel="preload" as="image" href="/yeison.depth.png" />

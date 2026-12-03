@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>404 — Zyrdev</title>
+    <style>
+      @font-face {
+        font-family: "Public Sans";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("/fonts/public-sans-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Archivo Black";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/archivo-black-400-latin.woff2") format("woff2");
+      }
+      :root {
+        --paper: #f3eee4;
+        --ink: #11100e;
+        --flame-ink: #a93300;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        padding: 24px;
+      }
+      main {
+        width: min(680px, 100%);
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        padding: 40px 0;
+      }
+      .mono {
+        font-family: ui-monospace, "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--flame-ink);
+      }
+      h1 {
+        margin: 16px 0 12px;
+        font-family: "Archivo Black", Impact, sans-serif;
+        font-size: clamp(3rem, 12vw, 7rem);
+        line-height: 0.85;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+      p {
+        max-width: 46ch;
+        color: #5c5751;
+        line-height: 1.6;
+      }
+      a {
+        display: inline-flex;
+        margin-top: 24px;
+        min-height: 44px;
+        align-items: center;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 10px 18px;
+        font-family: ui-monospace, "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      a:hover {
+        background: var(--flame-ink);
+      }
+      @media print {
+        body {
+          background: #fff;
+          color: #000;
+        }
+        a {
+          color: #000;
+          background: #fff;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="mono">Zyrdev / Error 404</span>
+      <h1>Esta página no existe.</h1>
+      <p>
+        El enlace puede estar roto o la dirección cambió. El portafolio sigue en
+        la página principal.
+      </p>
+      <a href="/">Volver al portafolio</a>
+    </main>
+  </body>
+</html>

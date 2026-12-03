@@ -12,6 +12,17 @@ dist
 dist-ssr
 *.local
 
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Capturas, perfiles y reportes locales de Impeccable
+.impeccable/
+
+# TypeScript build info
+*.tsbuildinfo
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

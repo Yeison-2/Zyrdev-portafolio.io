@@ -10,6 +10,7 @@ export type Project = {
   subtitle: string;
   year: string;
   type: string;
+  status: string;
   stack: string[];
   summary: string;
   role: string[];
@@ -28,6 +29,7 @@ export const site = {
   email: "yeisonstivenromero@gmail.com",
   github: "https://github.com/Yeison-2",
   linkedin: "https://www.linkedin.com/in/zyrdev",
+  english: "Inglés básico",
   photo: "/yeison.png",
   mascot: "/mi_avatar.webp",
   intro:
@@ -42,6 +44,7 @@ export const projects: Project[] = [
     subtitle: "Sistema de Administración de Fincas Cafeteras",
     year: "2025 — 2026",
     type: "Android · Gestión de fincas",
+    status: "Validado con caficultores",
     stack: ["Kotlin", "Jetpack Compose", "MVVM", "Room"],
     summary:
       "Una app para que los caficultores registren la recolección, administren a los empleados y calculen los pagos de forma clara y ordenada. Nació de entrevistas y pruebas con caficultores de Zetaquira, Boyacá.",
@@ -62,6 +65,7 @@ export const projects: Project[] = [
     subtitle: "Servidor e infraestructura institucional",
     year: "2026",
     type: "Linux · Infraestructura",
+    status: "Infraestructura institucional",
     stack: ["Ubuntu Server", "Nginx", "PostgreSQL", "UFW", "fail2ban"],
     summary:
       "El SIEPS es el Sistema de Información de Extensión y Proyección Social de la FUJC. Mi trabajo fue el servidor: instalación, endurecimiento, publicación, respaldos y una ISO que deja todo funcionando sin preguntas.",
@@ -80,12 +84,13 @@ export const projects: Project[] = [
     subtitle: "Registro de tutorías y asesorías",
     year: "2026",
     type: "Android · API REST",
+    status: "Proyecto académico",
     stack: ["Java", "XML", "PHP", "MySQL", "SQLite"],
     summary:
       "Una app Android para registrar los encuentros de tutoría y asesoría de trabajos de grado, con firma, consulta y seguimiento desde el celular. La app se conecta a una API REST en PHP y MySQL para guardar y consultar los registros.",
     role: [
       "App Android en Java y XML con formularios, login y firma digital.",
-      "Consumo de una API REST en PHP y MySQL publicada en línea.",
+      "Consumo de una API REST en PHP y MySQL.",
       "Persistencia local y pruebas del flujo completo en el emulador.",
     ],
     links: [],
@@ -98,13 +103,14 @@ export const projects: Project[] = [
     subtitle: "Plataforma de soporte interno",
     year: "2026",
     type: "Backend · Spring Boot",
-    stack: ["Java 17", "Spring Boot", "Thymeleaf", "PostgreSQL"],
+    status: "Proyecto de aula",
+    stack: ["Java 25", "Spring Boot 4", "Thymeleaf", "PostgreSQL"],
     summary:
       "Una plataforma para registrar, priorizar, asignar y auditar solicitudes de soporte interno. Tiene roles, historial de cambios, indicadores y reporte CSV; el proyecto de aula se construyó en equipo.",
     role: [
       "Backend con Spring Boot, Spring Data JPA y PostgreSQL.",
       "Roles, permisos, auditoría, priorización y transiciones de estado.",
-      "Pruebas automatizadas y reporte CSV con filtros.",
+      "12 pruebas de aceptación y reporte CSV con filtros.",
     ],
     links: [
       {
@@ -201,7 +207,7 @@ export const skills = [
   },
   {
     label: "Backend",
-    items: ["Java 17", "Spring Boot", "Spring Data JPA", "PostgreSQL", "MySQL", "REST", "Maven"],
+    items: ["Java 17 / 25", "Spring Boot 4", "Spring Data JPA", "PostgreSQL", "MySQL", "REST", "Maven"],
   },
   {
     label: "Infraestructura",

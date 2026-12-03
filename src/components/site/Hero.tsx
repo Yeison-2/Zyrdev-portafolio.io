@@ -98,7 +98,7 @@ export default function Hero() {
               {site.location}
             </span>
             <span className="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-muted-foreground">
-              {site.availability}
+              {site.status}
             </span>
           </div>
         </div>

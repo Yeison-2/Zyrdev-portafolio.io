@@ -90,7 +90,7 @@ export default function Contact() {
                 {site.location}
               </p>
               <p className="mt-1 font-mono text-[0.66rem] uppercase tracking-[0.08em] text-paper/60">
-                {site.availability}
+                {site.availability} · {site.english}
               </p>
             </div>
 

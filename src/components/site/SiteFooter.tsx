@@ -118,8 +118,24 @@ export default function SiteFooter() {
             © {year} Yeison Stiven Romero Salinas · Zyrdev
           </p>
           <p className="max-w-[60ch] font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.08em] text-muted-foreground md:text-right">
-            Tipografías: Archivo Black, Instrument Serif, Public Sans, IBM Plex Mono.
-            Avatar: Androidify. Foto: Yeison Romero.
+            Tipografías: Archivo Black, Instrument Serif, Public Sans, IBM Plex Mono
+            (OFL). Avatar: Androidify. Foto: Yeison Romero. Android es una marca de
+            Google LLC.
+          </p>
+        </div>
+
+        <div className="mt-4 border-t border-ink/20 pt-3">
+          <p className="max-w-[90ch] font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.08em] text-muted-foreground">
+            Privacidad: sin cookies ni analítica. Tu preferencia de movimiento se
+            guarda en este navegador. El correo se usa solo para responderte.
+            Alojamiento: Netlify.{" "}
+            <a
+              href="/privacidad"
+              className="underline decoration-1 underline-offset-4 hover:text-ink"
+            >
+              Aviso de privacidad
+            </a>
+            .
           </p>
         </div>
       </div>

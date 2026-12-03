@@ -62,6 +62,9 @@ function ProjectRow({
           <span className="project-meta mono-label text-[0.66rem] text-muted-foreground group-hover:text-ink">
             {project.type}
           </span>
+          <span className="project-meta mono-label text-[0.66rem] text-flame-ink group-hover:text-ink">
+            {project.status}
+          </span>
           <span className="project-meta mono-label hidden text-[0.66rem] text-muted-foreground group-hover:text-ink sm:inline">
             {project.stack.slice(0, 3).join(" · ")}
           </span>
@@ -200,7 +203,7 @@ export default function Work() {
         <SectionHeading
           index="01 / Trabajo"
           title="Cosas que ya están corriendo."
-          note="Cuatro proyectos, cuatro problemas distintos: la operación de una finca cafetera, un servidor institucional, el registro de tutorías y solicitudes con trazabilidad. En cada ficha están el rol, el stack y el código disponible."
+          note="Cuatro proyectos, cuatro problemas distintos: la operación de una finca cafetera, un servidor institucional, el registro de tutorías y solicitudes con trazabilidad. En cada ficha están el rol, el stack, el estado y los enlaces disponibles."
           id="work-title"
         />
 
