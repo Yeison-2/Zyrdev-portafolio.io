@@ -46,9 +46,9 @@ Escala: hero `clamp(4.2rem, 12vw, 10.5rem)`, secciones `clamp(2.6rem, 6vw, 5.5re
 
 ## Movimiento
 
-- **Entrada del hero:** impresión tipográfica en una sola secuencia: las líneas suben tras una máscara, el bloque naranja se imprime detrás de “Romero” y la foto entra desplazada. Sin fade genérico de página.
+- **Entrada del hero:** impresión tipográfica en una sola secuencia: las líneas suben tras una máscara y el bloque naranja se imprime detrás de “Romero”. La foto conserva el encuadre de la versión 1 y su movimiento vive en el efecto de profundidad, no en un zoom de entrada.
 - **Liquid field:** canvas WebGL con ruido de dominio en naranja/oliva detrás de la foto; se pausa fuera de pantalla y con `prefers-reduced-motion`.
-- **Profundidad de la foto:** `<img-auto-parallax>` con `trigger="hover gyro scroll"`, `strength` bajo y `src-depth` precompilado. En reposo respira con una escala de 18 s; al pasar el puntero escala 1.035 y el efecto de profundidad responde. Fallback a `<img>` si no hay WebGPU.
+- **Profundidad de la foto:** `<img-auto-parallax>` con `trigger="hover gyro"`, `idle="sway"`, `strength` bajo y `src-depth` precompilado. El trigger de scroll se omite a propósito porque deja el componente “engaged” y apaga el movimiento en reposo. Fallback a `<img>` si no hay WebGPU.
 - **Revelado editorial:** títulos, notas, filas de proyectos y columnas usan `animation-timeline: view()` para aparecer pieza por pieza al entrar en pantalla; nunca se oculta una sección completa.
 - **Hover de proyecto:** el fondo de la fila se vuelve naranja, el halo sigue el puntero con variables CSS, el índice y el título se desplazan y la flecha se rellena.
 - **Expansión de proyecto:** `document.startViewTransition` con `flushSync`; solo el panel se anima con clip-path. La transición raíz se desactiva para evitar texto fantasma.
@@ -69,5 +69,5 @@ Escala: hero `clamp(4.2rem, 12vw, 10.5rem)`, secciones `clamp(2.6rem, 6vw, 5.5re
 
 - Contraste mínimo AA; naranja solo con tinta o en bloques grandes.
 - Skip link, landmarks, headings en orden, `aria-expanded`/`aria-controls` en proyectos y menú.
-- `prefers-reduced-motion`: sin entrada del hero, sin revelados de scroll, sin respiración ni escala de la foto, sin ticker ni view transitions; el contenido queda visible.
+- `prefers-reduced-motion`: sin entrada del hero, sin revelados de scroll, sin profundidad animada, sin ticker ni view transitions; el contenido queda visible y la foto usa el `<img>` de respaldo.
 - Todos los enlaces y botones con nombre accesible y foco visible.

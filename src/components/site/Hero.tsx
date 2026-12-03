@@ -103,7 +103,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-plate relative md:col-span-5 md:pl-4">
+        <div className="relative md:col-span-5 md:pl-4">
           <div
             className="parallax-deco absolute -right-2 -top-2 h-full w-full border border-ink bg-flame md:-right-3 md:-top-3"
             aria-hidden="true"
