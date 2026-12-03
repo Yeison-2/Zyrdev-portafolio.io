@@ -48,7 +48,7 @@ function ProjectRow({
           id={`project-title-${project.id}`}
           role="heading"
           aria-level={3}
-          className="block break-words font-display text-[clamp(1.85rem,5vw,4rem)] leading-[0.9] tracking-[-0.05em]"
+          className="project-title block break-words font-display text-[clamp(1.85rem,5vw,4rem)] leading-[0.9] tracking-[-0.05em]"
         >
           {project.title}
         </span>
@@ -174,7 +174,7 @@ export default function Work() {
       const target = next
         ? document.getElementById(`project-panel-${next}`)
         : document.getElementById(`project-row-${id}`);
-      target?.focus();
+      target?.focus({ preventScroll: true });
     };
 
     if (!reduce && typeof doc.startViewTransition === "function") {
@@ -200,7 +200,7 @@ export default function Work() {
         <SectionHeading
           index="01 / Trabajo"
           title="Cosas que ya están corriendo."
-          note="Cuatro proyectos, cuatro problemas reales. Abre cada uno para ver el rol, el stack y los enlaces disponibles."
+          note="Cuatro proyectos, cuatro problemas distintos: la operación de una finca cafetera, un servidor institucional, el registro de tutorías y solicitudes con trazabilidad. En cada ficha están el rol, el stack y el código disponible."
           id="work-title"
         />
 

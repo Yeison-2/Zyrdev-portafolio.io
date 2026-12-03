@@ -76,10 +76,10 @@ function CoffeeScene() {
         <text x="62" y="134">Empleados</text>
         <text x="62" y="162">Pagos</text>
         <text x="40" y="222" fontSize="9" opacity="0.75">
-          Guardado local
+          Operación diaria
         </text>
         <text x="40" y="236" fontSize="8.5" opacity="0.55">
-          Room · offline
+          Kotlin · Room
         </text>
       </g>
 
@@ -99,10 +99,10 @@ function CoffeeScene() {
           fill="currentColor"
           textAnchor="middle"
           className="font-mono"
-          fontSize="13"
-          letterSpacing="2.4"
+          fontSize="11"
+          letterSpacing="1.6"
         >
-          SIN SEÑAL
+          OPERACIÓN DIARIA
         </text>
         <text
           x="269"
@@ -114,7 +114,7 @@ function CoffeeScene() {
           letterSpacing="1.4"
           opacity="0.7"
         >
-          OFFLINE-FIRST
+          GESTIÓN DE FINCA
         </text>
       </g>
 
@@ -134,7 +134,7 @@ function CoffeeScene() {
 
       <g fill="currentColor" className="font-mono" fontSize="9" letterSpacing="0.8">
         <text x="196" y="158" opacity="0.75">
-          EL DATO VIVE
+          LA FINCA EN ORDEN
         </text>
         <text x="196" y="170" opacity="0.75">
           EN EL TELÉFONO

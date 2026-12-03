@@ -41,6 +41,8 @@
     --flame-ink: #a93300;
     --olive: #3e5c3a;
     --sand: #d9d0c2;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   * {
@@ -50,6 +52,26 @@
   html {
     scroll-behavior: smooth;
     background: var(--paper);
+    scrollbar-color: var(--ink) var(--paper-2);
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--paper-2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ink);
+    border: 2px solid var(--paper-2);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--flame-ink);
   }
 
   body {
@@ -101,8 +123,7 @@
     }
 
     .marquee-track,
-    .scroll-cue,
-    .hero-enter {
+    .scroll-cue {
       animation: none !important;
     }
 
@@ -112,6 +133,15 @@
 
     .project-arrow svg,
     .project-row::before {
+      transition: none;
+    }
+
+    .project-row:hover .project-title,
+    .project-row:hover .project-index {
+      transform: none;
+    }
+
+    .cta-wipe::before {
       transition: none;
     }
 
@@ -205,20 +235,70 @@
     transform-origin: left;
   }
 
-  .hero-enter {
-    animation: hero-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  .nav-link[aria-current="location"] .nav-index {
+    color: var(--flame-ink);
   }
 
-  .hero-enter-delay-1 {
-    animation-delay: 0.12s;
+  .nav-link[aria-current="location"] .link-underline::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
-  .hero-enter-delay-2 {
-    animation-delay: 0.22s;
+  .scroll-progress {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--flame);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    opacity: 0;
+    pointer-events: none;
   }
 
-  .hero-enter-delay-3 {
-    animation-delay: 0.32s;
+  .contact-email {
+    background-image: linear-gradient(var(--flame), var(--flame));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition:
+      background-size 0.45s var(--ease-out),
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .contact-email:hover,
+  .contact-email:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  .hero-line {
+    overflow: hidden;
+  }
+
+  .hero-romero-block {
+    transform-origin: left center;
+  }
+
+  .cta-wipe {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .cta-wipe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--flame);
+    transform: translateY(101%);
+    transition: transform 0.38s var(--ease-out);
+  }
+
+  .cta-wipe:hover::before {
+    transform: translateY(0);
   }
 
   .hero-outline {
@@ -229,6 +309,27 @@
   .marquee {
     position: relative;
     overflow: hidden;
+  }
+
+  .marquee::before,
+  .marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 2rem;
+    pointer-events: none;
+  }
+
+  .marquee::before {
+    left: 0;
+    background: linear-gradient(to right, var(--flame), transparent);
+  }
+
+  .marquee::after {
+    right: 0;
+    background: linear-gradient(to left, var(--flame), transparent);
   }
 
   .marquee-track {
@@ -245,6 +346,38 @@
     --mx: 50%;
     --my: 50%;
     position: relative;
+  }
+
+  .project-title {
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .project-index {
+    transition:
+      transform 0.5s var(--ease-out),
+      color 0.3s ease;
+  }
+
+  .project-arrow {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .project-row:hover .project-title {
+    transform: translateX(6px);
+  }
+
+  .project-row:hover .project-index {
+    transform: translateX(-3px);
+  }
+
+  .project-row:hover .project-arrow,
+  .project-row[aria-expanded="true"] .project-arrow {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .project-row::before {
@@ -317,6 +450,20 @@
     filter: saturate(0.92) contrast(1.02);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .depth-frame img,
+    .depth-frame img-auto-parallax {
+      transform-origin: center 32%;
+      transition: transform 0.8s var(--ease-out);
+      animation: photo-breathe 18s var(--ease-in-out) infinite;
+    }
+
+    .depth-frame:hover img,
+    .depth-frame:hover img-auto-parallax {
+      transform: scale(1.035);
+    }
+  }
+
   .liquid-canvas {
     position: absolute;
     inset: 0;
@@ -365,23 +512,22 @@
   }
 }
 
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes marquee {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes photo-breathe {
+  0%,
+  100% {
+    scale: 1.004;
+  }
+  50% {
+    scale: 1.016;
   }
 }
 
@@ -426,10 +572,16 @@
 }
 
 ::view-transition-new(project-panel) {
-  animation: panel-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: panel-in 0.5s var(--ease-out) both;
 }
 
-@supports (animation-timeline: view()) {
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
   .parallax-deco {
     animation: deco-drift linear both;
     animation-timeline: view();
@@ -440,5 +592,346 @@
     to {
       transform: translateY(-56px);
     }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-meta {
+    animation: hero-fade-in 0.55s var(--ease-out) 0.05s both;
+  }
+
+  .hero-line-inner {
+    animation: hero-type-in 0.85s var(--ease-out) both;
+  }
+
+  .hero-romero .hero-line-inner {
+    animation-delay: 0.12s;
+  }
+
+  .hero-romero-block {
+    animation: hero-print-in 0.65s var(--ease-out) 0.42s both;
+  }
+
+  .hero-tagline {
+    animation: hero-fade-in 0.6s var(--ease-out) 0.5s both;
+  }
+
+  .hero-body {
+    animation: hero-fade-in 0.6s var(--ease-out) 0.57s both;
+  }
+
+  .hero-actions {
+    animation: hero-fade-in 0.6s var(--ease-out) 0.64s both;
+  }
+
+  .hero-foot {
+    animation: hero-fade-in 0.6s var(--ease-out) 0.7s both;
+  }
+
+  .hero-plate {
+    animation: hero-plate-in 1s var(--ease-out) 0.15s both;
+  }
+
+  .check-pop {
+    animation: check-pop 0.35s var(--ease-out) both;
+  }
+
+  .menu-panel {
+    animation: menu-panel-in 0.45s var(--ease-out) both;
+  }
+
+  .menu-link {
+    animation: menu-link-in 0.5s var(--ease-out) both;
+  }
+
+  .menu-foot {
+    animation: menu-link-in 0.5s var(--ease-out) 0.28s both;
+  }
+
+  .menu-icon {
+    animation: icon-in 0.25s var(--ease-out) both;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .section-title {
+      animation: section-title-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 65%;
+    }
+
+    .section-note {
+      animation: section-note-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 75%;
+    }
+
+    .section-index {
+      animation: section-index-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+
+    .project-row {
+      animation: row-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+
+    .trajectory-col {
+      animation: col-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+
+    .trajectory-col + .trajectory-col {
+      animation-range: entry 15% entry 65%;
+    }
+
+    .about-plate {
+      animation: plate-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .about-quote {
+      animation: quote-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 65%;
+    }
+
+    .about-copy {
+      animation: copy-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 75%;
+    }
+
+    .contact-title {
+      animation: contact-title-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 65%;
+    }
+
+    .contact-intro {
+      animation: section-note-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 75%;
+    }
+
+    .contact-body {
+      animation: contact-body-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 70%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      opacity: 1;
+      animation: progress-grow auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes hero-type-in {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-print-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-plate-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes section-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes section-note-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes section-index-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes col-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: rotate(-2deg) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes contact-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes contact-body-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes menu-panel-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+@keyframes menu-link-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes check-pop {
+  from {
+    transform: scale(0.65) rotate(-12deg);
+  }
+  to {
+    transform: none;
   }
 }

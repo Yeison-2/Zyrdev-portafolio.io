@@ -31,7 +31,7 @@ export const site = {
   photo: "/yeison.png",
   mascot: "/mi_avatar.webp",
   intro:
-    "Construyo software que funciona donde la señal no llega: una app Android para fincas cafeteras, un servidor Linux para la universidad y una plataforma Spring Boot con roles y auditoría.",
+    "Construyo software para operaciones que no pueden fallar: una app Android que ordena la recolección y los pagos de una finca cafetera, un servidor Linux para que la universidad opere sin sobresaltos y un backend Spring Boot con roles, auditoría y reportes. Estoy disponible para práctica o primer empleo.",
 };
 
 export const projects: Project[] = [
@@ -41,13 +41,13 @@ export const projects: Project[] = [
     title: "SAFC",
     subtitle: "Sistema de Administración de Fincas Cafeteras",
     year: "2025 — 2026",
-    type: "Android · Offline-first",
+    type: "Android · Gestión de fincas",
     stack: ["Kotlin", "Jetpack Compose", "MVVM", "Room"],
     summary:
-      "Una app para que los caficultores registren la recolección, administren a los empleados y calculen los pagos sin depender de internet. Nació de entrevistas y pruebas con caficultores de Zetaquira, Boyacá.",
+      "Una app para que los caficultores registren la recolección, administren a los empleados y calculen los pagos de forma clara y ordenada. Nació de entrevistas y pruebas con caficultores de Zetaquira, Boyacá.",
     role: [
       "Levantamiento de requisitos y validación de prototipos con caficultores de Zetaquira.",
-      "App Android en Kotlin, Jetpack Compose, MVVM y Room para trabajar sin conexión.",
+      "App Android en Kotlin, Jetpack Compose, MVVM y Room para registrar la operación diaria de la finca.",
       "Modelo de datos para producción, empleados y liquidación de pagos.",
     ],
     links: [
@@ -129,7 +129,7 @@ export const experience = [
     role: "Desarrollador Android · Semillero TECSI",
     org: "Fundación Universitaria Juan de Castellanos",
     detail:
-      "SAFC: app offline para fincas cafeteras en Kotlin, Compose, MVVM y Room; requisitos y prototipos con caficultores.",
+      "SAFC: app para la operación de fincas cafeteras en Kotlin, Compose, MVVM y Room; requisitos y prototipos con caficultores.",
   },
   {
     period: "2025",
@@ -230,7 +230,7 @@ export const principles = [
   {
     n: "02",
     title: "Que funcione sin excusas",
-    text: "Sin conexión, sin servidor caro, sin depender de una herramienta que nadie sabe usar. La solución tiene que aguantar el lugar donde se usa.",
+    text: "Con datos claros, permisos bien puestos y una herramienta que el equipo entiende. La solución tiene que aguantar la operación real, no solo la demo.",
   },
   {
     n: "03",

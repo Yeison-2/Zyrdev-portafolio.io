@@ -12,28 +12,29 @@ export default function About() {
         <SectionHeading
           index="03 / Sobre mí"
           title="El café primero, el código después."
-          note="No empecé en un bootcamp. Empecé en Zetaquira, con agroindustria, y llegué a sistemas por la misma razón: hacer que las cosas funcionen mejor."
+          note="Empecé en Zetaquira, con agroindustria, y llegué a sistemas por la misma razón: hacer que las cosas funcionen mejor."
           id="about-title"
         />
 
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-7">
-            <p className="max-w-[26ch] font-serif text-[clamp(2rem,4vw,3.4rem)] italic leading-[1.02]">
-              “Entiendo el proceso antes de escribir la primera línea.”
+            <p className="about-quote max-w-[26ch] font-serif text-[clamp(2rem,4vw,3.4rem)] italic leading-[1.02]">
+              “Los requisitos se levantan en la finca, no en la oficina.”
             </p>
-            <div className="mt-8 grid max-w-[62ch] gap-5 text-[1rem] leading-relaxed text-muted-foreground">
+            <div className="about-copy mt-8 grid max-w-[62ch] gap-5 text-[1rem] leading-relaxed text-muted-foreground">
               <p>
-                Soy Yeison Romero, <strong className="text-ink">Zyrdev</strong>. Vengo de
-                Zetaquira, Boyacá, y estudié agroindustria antes de Ingeniería de
-                Sistemas. Esa mezcla me dejó una obsesión útil: el software tiene que
-                funcionar en el lugar donde se usa, no solo en la demo.
+                Soy Yeison Romero, <strong className="text-ink">Zyrdev</strong>. Soy de
+                Zetaquira y estudio Ingeniería de Sistemas en Tunja. Antes de escribir la
+                primera línea de código, hablo con quien va a usar el sistema: para SAFC
+                trabajé con caficultores de Zetaquira y de ahí salió una app para registrar
+                la recolección, administrar empleados y calcular pagos. Después vienen el
+                modelo de datos, los roles y las pruebas.
               </p>
               <p>
-                Por eso SAFC se probó con caficultores y funciona sin internet; por eso el
-                servidor del SIEPS quedó con manual, respaldos y una ISO que lo instala
-                sola; por eso la plataforma de solicitudes tiene roles, auditoría y pruebas.
-                Me interesa el backend tanto como la app: entender el dato, el permiso y
-                la persona que está al otro lado.
+                Esa misma forma de trabajar está en el servidor del SIEPS, que quedó con
+                manual, respaldos y una ISO que lo instala sola, y en la plataforma de
+                solicitudes, con roles, auditoría y pruebas. Me interesa el backend tanto como
+                la app: entender el dato, el permiso y la persona que está al otro lado.
               </p>
               <p>
                 Estoy en noveno semestre, el último, de Ingeniería de Sistemas en la Fundación
@@ -70,7 +71,7 @@ export default function About() {
           </div>
 
           <div className="md:col-span-5">
-            <div className="relative mx-auto max-w-[22rem] md:ml-auto md:mr-0">
+            <div className="about-plate relative mx-auto max-w-[22rem] md:ml-auto md:mr-0">
               <div className="absolute -left-3 -top-3 h-full w-full border border-ink bg-flame" aria-hidden="true" />
               <div className="relative border border-ink bg-paper p-2">
                 <img

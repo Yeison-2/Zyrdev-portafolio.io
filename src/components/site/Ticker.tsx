@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const items = [
   "Android",
@@ -13,6 +13,8 @@ const items = [
 
 export default function Ticker() {
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const marqueeRef = useRef<HTMLDivElement>(null);
   const [reduce, setReduce] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -27,12 +29,24 @@ export default function Ticker() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const node = marqueeRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "120px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="marquee relative border-b border-ink bg-flame py-1">
+    <div ref={marqueeRef} className="marquee relative border-b border-ink bg-flame py-1">
       <div
         className="marquee-track"
         aria-hidden="true"
-        style={{ animationPlayState: paused ? "paused" : "running" }}
+        style={{ animationPlayState: paused || !inView ? "paused" : undefined }}
       >
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center">

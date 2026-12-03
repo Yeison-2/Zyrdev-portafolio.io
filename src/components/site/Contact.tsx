@@ -23,26 +23,26 @@ export default function Contact() {
       aria-labelledby="contact-title"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="flex flex-col justify-between gap-5 border-b border-paper/25 pb-5 md:flex-row md:items-end">
+        <div className="contact-head flex flex-col justify-between gap-5 border-b border-paper/25 pb-5 md:flex-row md:items-end">
           <div>
             <span className="mono-label text-flame">04 / Contacto</span>
             <h2
               id="contact-title"
-              className="mt-2 max-w-[12ch] font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.84] tracking-[-0.06em]"
+              className="contact-title mt-2 max-w-[12ch] font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.84] tracking-[-0.06em]"
             >
               ¿Construimos algo?
             </h2>
           </div>
-          <p className="max-w-[32ch] font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.1em] text-paper/60 md:text-right">
+          <p className="contact-intro max-w-[32ch] font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.1em] text-paper/60 md:text-right">
             Busco primer empleo o práctica en backend, Android o infraestructura.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
+        <div className="contact-body mt-10 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-7">
             <a
               href={`mailto:${site.email}`}
-              className="group flex max-w-full items-center gap-3 border-b border-paper/40 pb-3 font-display text-[clamp(1.05rem,4.4vw,2.8rem)] leading-[1.05] tracking-[-0.06em] transition-colors hover:border-flame hover:text-flame"
+              className="contact-email group flex max-w-full items-center gap-3 border-b border-paper/40 pb-3 font-display text-[clamp(1.05rem,4.4vw,2.8rem)] leading-[1.05] tracking-[-0.06em] transition-colors hover:border-flame hover:text-flame"
             >
               <span className="break-words">
                 {site.email.split("@")[0]}@<wbr />
@@ -60,7 +60,7 @@ export default function Contact() {
                 onClick={copyEmail}
                 className="inline-flex min-h-11 items-center gap-2 border border-paper/40 px-4 py-2 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-paper transition-colors hover:border-flame hover:text-flame"
               >
-                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                {copied ? <Check size={14} className="check-pop" aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
                 {copied ? "Copiado" : "Copiar correo"}
               </button>
               <span className="sr-only" aria-live="polite">
@@ -76,9 +76,9 @@ export default function Contact() {
             </div>
 
             <p className="mt-8 max-w-[46ch] text-[1rem] leading-relaxed text-paper/70">
-              Si tienes un proyecto, una vacante junior o una práctica, escríbeme con
-              contexto: qué hay que construir, para quién y con qué stack. Respondo con
-              preguntas antes de prometer código.
+              ¿Tienes una vacante junior, una práctica o un proyecto backend o Android?
+              Cuéntame qué hay que construir, para quién y con qué stack. Te respondo con
+              las preguntas que falten y una idea de cómo lo abordaría.
             </p>
           </div>
 

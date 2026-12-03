@@ -2,7 +2,7 @@
 
 ## Mundo
 
-Brutalismo cálido y editorial: papel, tinta y una sola señal naranja. La página se siente impresa, no como un SaaS. La foto real y la mascota Androidify son los dos objetos del mundo; el resto es tipografía, reglas de 1 px y espacio.
+Brutalismo cálido y editorial: papel, tinta y un solo acento naranja. La página se siente impresa, no como un SaaS. La foto real y la mascota Androidify son los dos objetos del mundo; el resto es tipografía, reglas de 1 px y espacio.
 
 ## Paleta
 
@@ -46,14 +46,16 @@ Escala: hero `clamp(4.2rem, 12vw, 10.5rem)`, secciones `clamp(2.6rem, 6vw, 5.5re
 
 ## Movimiento
 
-- **Entrada del hero:** `@starting-style` + transición escalonada de opacidad/translate; una sola vez, sin fade en cada sección.
+- **Entrada del hero:** impresión tipográfica en una sola secuencia: las líneas suben tras una máscara, el bloque naranja se imprime detrás de “Romero” y la foto entra desplazada. Sin fade genérico de página.
 - **Liquid field:** canvas WebGL con ruido de dominio en naranja/oliva detrás de la foto; se pausa fuera de pantalla y con `prefers-reduced-motion`.
-- **Profundidad de la foto:** `<img-auto-parallax>` con `trigger="hover gyro scroll"`, `strength` bajo y `src-depth` si se precompila; fallback a `<img>`.
-- **Hover de proyecto:** el fondo de la fila se vuelve naranja y un halo líquido sigue el puntero con variables CSS; la flecha gira.
-- **Expansión de proyecto:** `document.startViewTransition` con `flushSync`; el panel entra con un clip-path líquido y fallback a transición CSS.
-- **Parallax de scroll:** solo en el bloque naranja y la palabra gigante de fondo, con `requestAnimationFrame`; nunca en el texto de lectura.
-- **Ticker:** bucle de 24 s, se pausa al hover y con reduced motion.
-- **Focus:** anillo naranja de 2 px, visible, sin quitarlo.
+- **Profundidad de la foto:** `<img-auto-parallax>` con `trigger="hover gyro scroll"`, `strength` bajo y `src-depth` precompilado. En reposo respira con una escala de 18 s; al pasar el puntero escala 1.035 y el efecto de profundidad responde. Fallback a `<img>` si no hay WebGPU.
+- **Revelado editorial:** títulos, notas, filas de proyectos y columnas usan `animation-timeline: view()` para aparecer pieza por pieza al entrar en pantalla; nunca se oculta una sección completa.
+- **Hover de proyecto:** el fondo de la fila se vuelve naranja, el halo sigue el puntero con variables CSS, el índice y el título se desplazan y la flecha se rellena.
+- **Expansión de proyecto:** `document.startViewTransition` con `flushSync`; solo el panel se anima con clip-path. La transición raíz se desactiva para evitar texto fantasma.
+- **Parallax de scroll:** el bloque naranja de la foto se desplaza con view timeline; el texto de lectura no.
+- **Navegación:** barra de progreso de lectura en el borde inferior del header y estado activo por `IntersectionObserver`.
+- **Ticker:** bucle de 28 s, se pausa al hover, fuera de pantalla y con reduced motion.
+- **Focus:** anillo de 3 px con `flame-ink` sobre papel y naranja sobre tinta, visible, sin quitarlo.
 
 ## Prohibiciones
 
@@ -67,5 +69,5 @@ Escala: hero `clamp(4.2rem, 12vw, 10.5rem)`, secciones `clamp(2.6rem, 6vw, 5.5re
 
 - Contraste mínimo AA; naranja solo con tinta o en bloques grandes.
 - Skip link, landmarks, headings en orden, `aria-expanded`/`aria-controls` en proyectos y menú.
-- `prefers-reduced-motion`: sin canvas animado, sin parallax, sin ticker; el contenido queda visible.
+- `prefers-reduced-motion`: sin entrada del hero, sin revelados de scroll, sin respiración ni escala de la foto, sin ticker ni view transitions; el contenido queda visible.
 - Todos los enlaces y botones con nombre accesible y foco visible.

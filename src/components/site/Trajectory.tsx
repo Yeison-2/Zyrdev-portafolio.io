@@ -17,7 +17,7 @@ export default function Trajectory() {
         />
 
         <div className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7">
+          <div className="trajectory-col md:col-span-7">
             <span className="mono-label text-flame-ink">Experiencia</span>
             <div className="mt-4 border-t border-ink">
               {experience.map((item) => (
@@ -44,7 +44,7 @@ export default function Trajectory() {
             </div>
           </div>
 
-          <div className="md:col-span-5">
+          <div className="trajectory-col md:col-span-5">
             <span className="mono-label text-flame-ink">Educación</span>
             <div className="mt-4 border-t border-ink">
               {education.map((item) => (
