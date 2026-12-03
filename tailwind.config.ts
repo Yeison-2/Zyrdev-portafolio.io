@@ -20,10 +20,19 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Inter', 'sans-serif'],
-				mono: ['JetBrains Mono', 'monospace'],
+				sans: ['"Public Sans"', 'system-ui', 'sans-serif'],
+				display: ['"Archivo Black"', '"Arial Black"', 'sans-serif'],
+				serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+				mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
 			},
 			colors: {
+				paper: '#F3EEE4',
+				'paper-2': '#E9E1D3',
+				ink: '#11100E',
+				flame: '#FF4D00',
+				'flame-ink': '#A93300',
+				olive: '#3E5C3A',
+				sand: '#D9D0C2',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

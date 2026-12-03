@@ -1,28 +1,28 @@
+import SiteHeader from "@/components/site/SiteHeader";
+import Hero from "@/components/site/Hero";
+import Ticker from "@/components/site/Ticker";
+import Work from "@/components/site/Work";
+import Trajectory from "@/components/site/Trajectory";
+import About from "@/components/site/About";
+import Contact from "@/components/site/Contact";
+import SiteFooter from "@/components/site/SiteFooter";
 
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import About from "@/components/About";
-import Education from "@/components/Education";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-
-const Index = () => {
+export default function Index() {
   return (
-    <>
-      <Header />
-      <main className="overflow-hidden">
+    <div className="paper-grain min-h-screen overflow-x-clip bg-paper text-ink">
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
+      <SiteHeader />
+      <main id="contenido">
         <Hero />
-        <Experience />
-        <Projects />
+        <Ticker />
+        <Work />
+        <Trajectory />
         <About />
-        <Education />
         <Contact />
       </main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </div>
   );
-};
-
-export default Index;
+}
