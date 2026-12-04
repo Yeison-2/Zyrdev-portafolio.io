@@ -85,7 +85,9 @@ export default function Trajectory() {
         </div>
 
         <div className="trajectory-credentials mt-12 border-t border-ink pt-6 md:mt-16 md:pt-7">
-          <h3 className="trajectory-label mono-label text-flame-ink">Certificaciones</h3>
+          <h3 className="trajectory-label mono-label text-flame-ink">
+            Credenciales y reconocimientos
+          </h3>
           <ul className="mt-5 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map((item) => {
               const pending = item.org.toLowerCase().includes("en trámite");

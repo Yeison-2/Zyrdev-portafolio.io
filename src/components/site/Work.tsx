@@ -220,7 +220,11 @@ export default function Work() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="mt-6 max-w-[70ch] font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.08em] text-muted-foreground">
+          También: pagos distribuidos con Saga, dashboard BI y talleres de Android.
+        </p>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="mono-label text-muted-foreground">
             Más proyectos en GitHub: @Yeison-2
           </p>

@@ -34,7 +34,7 @@ export default function Contact() {
             </h2>
           </div>
           <p className="contact-intro max-w-[32ch] font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.1em] text-paper/60 md:text-right">
-            Busco primer empleo o práctica en backend, Android o infraestructura.
+            Busco un puesto junior en backend, Android o infraestructura.
           </p>
         </div>
 
@@ -76,9 +76,9 @@ export default function Contact() {
             </div>
 
             <p className="mt-8 max-w-[46ch] text-[1rem] leading-relaxed text-paper/70">
-              ¿Tienes una vacante junior, una práctica o un proyecto backend o Android?
-              Cuéntame qué hay que construir, para quién y con qué stack. Te respondo con
-              las preguntas que falten y una idea de cómo lo abordaría.
+              ¿Tienes una vacante junior o un proyecto backend o Android? Cuéntame qué
+              hay que construir, para quién y con qué stack. Te respondo con las preguntas
+              que falten y una idea de cómo lo abordaría.
             </p>
           </div>
 
@@ -138,6 +138,9 @@ export default function Contact() {
                 {site.status}
               </span>
             </div>
+            <p className="mt-4 max-w-[40ch] font-mono text-[0.64rem] uppercase leading-relaxed tracking-[0.08em] text-paper/60">
+              Referencias y certificados disponibles a solicitud.
+            </p>
           </div>
         </div>
       </div>

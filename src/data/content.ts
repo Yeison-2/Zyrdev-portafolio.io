@@ -25,7 +25,7 @@ export const site = {
   focus: "Backend Java / Spring Boot · Android · Linux",
   location: "Tunja, Boyacá, Colombia",
   availability: "Remoto o presencial en Tunja",
-  status: "Abierto a primer empleo y práctica profesional",
+  status: "Abierto a primer empleo junior",
   email: "yeisonstivenromero@gmail.com",
   github: "https://github.com/Yeison-2",
   linkedin: "https://www.linkedin.com/in/zyrdev",
@@ -33,7 +33,7 @@ export const site = {
   photo: "/yeison.png",
   mascot: "/mi_avatar.webp",
   intro:
-    "Construyo software para operaciones que no pueden fallar: una app Android que ordena la recolección y los pagos de una finca cafetera, un servidor Linux para que la universidad opere sin sobresaltos y un backend Spring Boot con roles, auditoría y reportes. Estoy disponible para práctica o primer empleo.",
+    "Construyo software para operaciones que no pueden fallar: una app Android que ordena la recolección y los pagos de una finca cafetera, un servidor Linux para que la universidad opere sin sobresaltos y un backend Spring Boot con roles, auditoría y reportes. Estoy a un semestre de graduarme y disponible para un puesto junior.",
 };
 
 export const projects: Project[] = [
@@ -47,10 +47,10 @@ export const projects: Project[] = [
     status: "Validado con caficultores",
     stack: ["Kotlin", "Jetpack Compose", "MVVM", "Room"],
     summary:
-      "Una app para que los caficultores registren la recolección, administren a los empleados y calculen los pagos de forma clara y ordenada. Nació de entrevistas y pruebas con caficultores de Zetaquira, Boyacá.",
+      "Una app para que los caficultores registren la recolección, administren a los empleados y calculen los pagos. Funciona sin conexión en las veredas y nació de entrevistas y pruebas con caficultores de Zetaquira, Boyacá.",
     role: [
       "Levantamiento de requisitos y validación de prototipos con caficultores de Zetaquira.",
-      "App Android en Kotlin, Jetpack Compose, MVVM y Room para registrar la operación diaria de la finca.",
+      "App Android en Kotlin, Jetpack Compose, MVVM y Room; funciona sin conexión en las veredas.",
       "Modelo de datos para producción, empleados y liquidación de pagos.",
     ],
     links: [
@@ -68,10 +68,10 @@ export const projects: Project[] = [
     status: "Infraestructura institucional",
     stack: ["Ubuntu Server", "Nginx", "PostgreSQL", "UFW", "fail2ban"],
     summary:
-      "El SIEPS es el Sistema de Información de Extensión y Proyección Social de la FUJC. Mi trabajo fue el servidor: instalación, endurecimiento, publicación, respaldos y una ISO que deja todo funcionando sin preguntas.",
+      "El SIEPS es el Sistema de Información de Extensión y Proyección Social de la FUJC. Mi trabajo fue el servidor: instalación, endurecimiento, publicación, respaldos cifrados y una ISO que deja todo funcionando sin preguntas.",
     role: [
       "Montaje y endurecimiento de Ubuntu Server: SSH con llave, UFW y fail2ban.",
-      "Nginx como proxy, PostgreSQL, systemd y respaldos con restauración.",
+      "Nginx como proxy, PostgreSQL, systemd y respaldos cifrados con restauración.",
       "ISO de instalación automática probada en una máquina virtual limpia y manual de operación.",
     ],
     links: [],
@@ -106,9 +106,9 @@ export const projects: Project[] = [
     status: "Proyecto de aula",
     stack: ["Java 25", "Spring Boot 4", "Thymeleaf", "PostgreSQL"],
     summary:
-      "Una plataforma para registrar, priorizar, asignar y auditar solicitudes de soporte interno. Tiene roles, historial de cambios, indicadores y reporte CSV; el proyecto de aula se construyó en equipo.",
+      "Una plataforma para registrar, priorizar, asignar y auditar solicitudes de soporte interno. Tiene roles, historial de cambios, indicadores y reporte CSV; el proyecto de aula de Ingeniería de Software II se construyó en equipo.",
     role: [
-      "Backend con Spring Boot, Spring Data JPA y PostgreSQL.",
+      "Backend con Spring Boot 4, Spring Data JPA y PostgreSQL.",
       "Roles, permisos, auditoría, priorización y transiciones de estado.",
       "12 pruebas de aceptación y reporte CSV con filtros.",
     ],
@@ -124,25 +124,25 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    period: "2026 — presente",
-    role: "Pasantía en TI",
+    period: "ago 2026 — hoy",
+    role: "Pasantía en TI · Infraestructura y servidores",
     org: "Fundación Universitaria Juan de Castellanos",
     detail:
-      "Servidor del SIEPS: Ubuntu Server, Nginx, PostgreSQL, endurecimiento, respaldos e ISO de instalación automática.",
+      "Instalación, endurecimiento y puesta en marcha del servidor del SIEPS: Ubuntu Server, Nginx, PostgreSQL, UFW, fail2ban, llaves SSH, respaldos cifrados e ISO de instalación automática.",
   },
   {
-    period: "2025 — presente",
+    period: "feb 2025 — hoy",
     role: "Desarrollador Android · Semillero TECSI",
     org: "Fundación Universitaria Juan de Castellanos",
     detail:
-      "SAFC: app para la operación de fincas cafeteras en Kotlin, Compose, MVVM y Room; requisitos y prototipos con caficultores.",
+      "SAFC: app para registrar la recolección, los pagos y los empleados de una finca cafetera. Kotlin y Jetpack Compose; Room para funcionar sin internet en las veredas. Requisitos y prototipos validados con caficultores.",
   },
   {
-    period: "2025",
-    role: "Tutor tecnológico",
+    period: "ago — nov 2025",
+    role: "Tutor de tecnología",
     org: "Fundación Universitaria Juan de Castellanos",
     detail:
-      "Alfabetización digital para adultos mayores, 40 horas. Nivel 2 en trámite.",
+      "Curso de TIC y ofimática básica, 40 horas, con grupos de personas mayores. Preparé las clases, llevé asistencia y evalué el avance.",
   },
 ];
 
@@ -151,7 +151,8 @@ export const education = [
     period: "2022 — 2027",
     title: "Ingeniería de Sistemas",
     org: "Fundación Universitaria Juan de Castellanos",
-    detail: "Noveno semestre en 2027-1. Grado por semillero de investigación.",
+    detail:
+      "En curso: octavo semestre completado; noveno (último) en 2027-1. Opción de grado: semillero de investigación. Cursos destacados: bases de datos, sistemas distribuidos, seguridad informática y BI.",
   },
   {
     period: "2020",
@@ -169,6 +170,11 @@ export const education = [
 
 export const certifications = [
   {
+    year: "2021",
+    title: "Diplomado en Desarrollo de Aplicaciones Móviles",
+    org: "Misión TIC 2022 · 800 horas",
+  },
+  {
     year: "2026",
     title: "Enterprise Full Stack with Spring Boot 4 and Angular 21",
     org: "DevSeniorCode",
@@ -180,18 +186,18 @@ export const certifications = [
   },
   {
     year: "2025",
-    title: "Certificado de Tutor Tecnológico para Adultos Mayores",
-    org: "FUJC · 40 horas",
-  },
-  {
-    year: "2025",
     title: "Iniciación al Desarrollo con IA",
     org: "BIG school",
   },
   {
-    year: "2021",
-    title: "Diplomado en Desarrollo de Aplicaciones Móviles",
-    org: "Misión TIC 2022 · 800 horas",
+    year: "2025",
+    title: "Ponente en el V Encuentro de Semilleros de Investigación",
+    org: "FUJC",
+  },
+  {
+    year: "2025",
+    title: "Certificado de Tutor Tecnológico para Adultos Mayores",
+    org: "FUJC · 40 horas",
   },
   {
     year: "2026",
@@ -207,15 +213,15 @@ export const skills = [
   },
   {
     label: "Backend",
-    items: ["Java 17 / 25", "Spring Boot 4", "Spring Data JPA", "PostgreSQL", "MySQL", "REST", "Maven"],
+    items: ["Java 17 / 25", "Spring Boot 4", "Spring Data JPA", "JWT", "PostgreSQL", "MySQL", "Flyway", "REST", "Maven"],
   },
   {
     label: "Infraestructura",
-    items: ["Ubuntu Server", "Nginx", "systemd", "UFW", "fail2ban", "SSH", "ISO autoinstall"],
+    items: ["Ubuntu Server", "Nginx", "systemd", "UFW", "fail2ban", "SSH", "Respaldos cifrados", "pg_dump / rsync", "VirtualBox", "ISO autoinstall"],
   },
   {
     label: "Datos",
-    items: ["Power BI", "DAX", "Excel", "Python básico"],
+    items: ["Power BI", "DAX", "Excel avanzado", "BSC", "Python básico"],
   },
   {
     label: "Seguridad",
@@ -223,7 +229,7 @@ export const skills = [
   },
   {
     label: "Método",
-    items: ["Scrum", "Kanban", "UML", "IEEE 830", "Git", "GitHub"],
+    items: ["Scrum", "Kanban", "UML", "IEEE 830", "Planificación", "Git", "GitHub"],
   },
 ];
 

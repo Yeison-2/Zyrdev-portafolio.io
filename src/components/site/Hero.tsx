@@ -32,7 +32,7 @@ export default function Hero() {
           <div className="hero-meta flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-ink/25 pb-4">
             <span className="mono-label text-flame-ink">Yeison Stiven Romero Salinas</span>
             <span className="mono-label text-muted-foreground">Tunja, Boyacá</span>
-            <span className="mono-label text-muted-foreground">Noveno semestre</span>
+            <span className="mono-label text-muted-foreground">A un semestre de graduarme</span>
           </div>
 
           <h1

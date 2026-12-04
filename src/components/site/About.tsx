@@ -37,10 +37,11 @@ export default function About() {
                 la app: entender el dato, el permiso y la persona que está al otro lado.
               </p>
               <p>
-                Estoy en noveno semestre, el último, de Ingeniería de Sistemas en la Fundación
-                Universitaria Juan de Castellanos y me gradúo por semillero de
-                investigación. Busco un primer empleo o una práctica donde pueda aportar
-                en backend, Android o infraestructura, y seguir aprendiendo con un equipo.
+                Terminé octavo semestre de Ingeniería de Sistemas en la Fundación
+                Universitaria Juan de Castellanos; el noveno, el último, empieza en 2027-1.
+                Me gradúo por semillero de investigación y busco un puesto junior donde
+                pueda aportar en backend, Android o infraestructura, y seguir aprendiendo
+                con un equipo.
               </p>
             </div>
 

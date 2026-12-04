@@ -16,11 +16,11 @@ Que en menos de un minuto se entienda quién es, qué sabe hacer y qué ha const
 
 ## Verdad del producto
 
-- Estudiante de último semestre de Ingeniería de Sistemas en la Fundación Universitaria Juan de Castellanos. Se gradúa en 2027 por semillero de investigación.
+- Octavo semestre completado de Ingeniería de Sistemas en la Fundación Universitaria Juan de Castellanos; noveno (último) en 2027-1. Grado previsto en 2027 por semillero de investigación.
 - Vive en Tunja; disponible para trabajo remoto o presencial en Tunja.
-- **Pasantía en TI** en la FUJC: montaje del servidor del SIEPS con Ubuntu Server, Nginx, PostgreSQL, UFW, fail2ban, respaldos e ISO de instalación automática.
-- **Semillero TECSI**: SAFC, app Android para fincas cafeteras en Kotlin, Jetpack Compose, MVVM y Room, con trabajo de requisitos con caficultores.
-- **Tutor tecnológico** para adultos mayores, 40 horas (2025); nivel 2 en trámite.
+- **Pasantía en TI · Infraestructura y servidores** en la FUJC (agosto 2026 – presente): montaje del servidor del SIEPS con Ubuntu Server, Nginx, PostgreSQL, UFW, fail2ban, llaves SSH, respaldos cifrados e ISO de instalación automática.
+- **Semillero TECSI** (febrero 2025 – presente): SAFC, app Android para fincas cafeteras en Kotlin, Jetpack Compose, MVVM y Room, con trabajo de requisitos con caficultores.
+- **Tutor tecnológico** para adultos mayores, 40 horas (agosto – noviembre 2025); nivel 2 en trámite.
 - Proyectos: SAFC, SIEPS, TutorJDC y Plataforma de solicitudes de soporte interno. También dashboard BI, pagos distribuidos y talleres de Android.
 - Stack: Kotlin, Jetpack Compose, Room, Java, Spring Boot, PostgreSQL, MySQL, Thymeleaf, Linux, Nginx, Git. Inglés básico.
 - Foto real: `public/yeison.png` (460×460). Mascota Androidify: `public/mi_avatar.webp` (4320×4320).

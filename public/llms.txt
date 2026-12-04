@@ -1,6 +1,6 @@
 # Zyrdev — Yeison Stiven Romero Salinas
 
-> Desarrollador de software junior en Tunja, Boyacá, Colombia. Trabajo Android con Kotlin, backend Java/Spring Boot y servidores Linux. Disponible para práctica o primer empleo, remoto o presencial en Tunja.
+> Desarrollador de software junior en Tunja, Boyacá, Colombia. Trabajo Android con Kotlin, backend Java/Spring Boot y servidores Linux. Disponible para primer empleo junior, remoto o presencial en Tunja. Inglés básico.
 
 Sitio: https://zyrdev.netlify.app/
 GitHub: https://github.com/Yeison-2
@@ -15,5 +15,5 @@ LinkedIn: https://www.linkedin.com/in/zyrdev
 
 ## Formación
 
-- Ingeniería de Sistemas, Fundación Universitaria Juan de Castellanos, noveno semestre (último), grado por semillero de investigación en 2027-1.
+- Ingeniería de Sistemas, Fundación Universitaria Juan de Castellanos: octavo semestre completado; noveno (último) en 2027-1; grado previsto en 2027 por semillero de investigación.
 - Técnico en Agroindustria Alimentaria, SENA.
