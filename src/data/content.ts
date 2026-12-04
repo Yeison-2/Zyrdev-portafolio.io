@@ -33,7 +33,7 @@ export const site = {
   photo: "/yeison.png",
   mascot: "/mi_avatar.webp",
   intro:
-    "Construyo software para operaciones que no pueden fallar: una app Android que ordena la recolección y los pagos de una finca cafetera, un servidor Linux para que la universidad opere sin sobresaltos y un backend Spring Boot con roles, auditoría y reportes. Estoy a un semestre de graduarme y disponible para un puesto junior.",
+    "Mi experiencia se concentra en backend: Java, Spring Boot, PostgreSQL y Thymeleaf. En proyectos de aula he construido una plataforma de solicitudes con roles, auditoría y pruebas, y un servicio de pagos distribuido con el patrón Saga. También desarrollo Android con Kotlin, Compose, MVVM y Room (SAFC, fincas cafeteras) y monté el servidor Linux del SIEPS en la universidad. Busco un puesto junior en backend, Android o infraestructura.",
 };
 
 export const projects: Project[] = [
